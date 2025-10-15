@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品详情 - 慈善超市</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #f5f5f5;
+        }
+        
+        /* 弹窗动画 */
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes modalSlideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .modal-overlay {
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        
+        .modal-content {
+            animation: modalSlideUp 0.4s ease-out;
+        }
+        
+        .shake-animation {
+            animation: shake 0.5s ease-in-out infinite;
+        }
+        
+        .pulse-animation {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        /* 红包雨动画 */
+        @keyframes redPacketFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .red-packet-rain {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            animation: redPacketFall linear;
+        }
+        
+        /* 倒计时样式 */
+        .countdown-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: conic-gradient(#fff 0deg, transparent 0deg);
+            position: relative;
+        }
+        
+        /* 图片轮播动画 */
+        .carousel-image {
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .carousel-image.active {
+            opacity: 1;
+        }
+        
+        .carousel-dot {
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-dot.active {
+            opacity: 1 !important;
+            transform: scale(1.5);
+        }
+        
+        /* 礼花动画 */
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100%) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(500px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            animation: confetti-fall 3s ease-out infinite;
+        }
+        
+        .confetti:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+            background: #ff6b6b;
+        }
+        
+        .confetti:nth-child(2) {
+            left: 30%;
+            animation-delay: 0.3s;
+            background: #feca57;
+        }
+        
+        .confetti:nth-child(3) {
+            left: 50%;
+            animation-delay: 0.6s;
+            background: #48dbfb;
+        }
+        
+        .confetti:nth-child(4) {
+            left: 70%;
+            animation-delay: 0.9s;
+            background: #ff9ff3;
+        }
+        
+        .confetti:nth-child(5) {
+            left: 90%;
+            animation-delay: 1.2s;
+            background: #1dd1a1;
+        }
+        
+        /* 奖励弹窗动画 */
+        @keyframes rewardPopup {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .reward-popup {
+            animation: rewardPopup 0.5s ease-out;
+        }
+        
+        /* 成功图标动画 */
+        @keyframes successIcon {
+            0% {
+                transform: scale(0) rotate(-180deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+        
+        .success-icon {
+            animation: successIcon 0.6s ease-out 0.2s both;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="bg-white sticky top-0 z-50 border-b border-gray-200">
+        <div class="px-4 py-3 flex items-center justify-between">
+            <a href="index.html" class="text-gray-600">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </a>
+            <h1 class="text-lg font-bold text-gray-800">商品详情</h1>
+            <div class="flex items-center space-x-4">
+                <i class="fas fa-share-alt text-gray-600"></i>
+                <i class="fas fa-ellipsis-v text-gray-600"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- 商品图片 -->
+    <div class="bg-white">
+        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800" alt="商品" class="w-full h-96 object-cover">
+    </div>
+
+    <!-- 广告红包提示 -->
+    <div class="bg-gradient-to-r from-red-500 to-orange-500 text-white p-4 flex items-center justify-between" onclick="openAdModal()">
+        <div class="flex items-center">
+            <i class="fas fa-gift text-3xl mr-3"></i>
+            <div>
+                <p class="font-bold">点击领取现金红包</p>
+                <p class="text-sm text-red-100">最高可领¥10，立即领取</p>
+            </div>
+        </div>
+        <i class="fas fa-chevron-right text-2xl"></i>
+    </div>
+
+    <!-- 商品信息 -->
+    <div class="bg-white mt-2 p-4">
+        <div class="flex items-center mb-3">
+            <span class="px-2 py-1 bg-red-100 text-red-600 text-xs rounded mr-2">广告推广</span>
+            <span class="px-2 py-1 bg-blue-100 text-blue-600 text-xs rounded">XX乳业赞助</span>
+        </div>
+        <h2 class="text-xl font-bold text-gray-800 mb-2">有机纯牛奶 1L</h2>
+        <p class="text-gray-600 text-sm mb-4">纯天然有机牧场，无添加剂，营养丰富</p>
+        <div class="flex items-end mb-4">
+            <span class="text-red-600 text-3xl font-bold">¥28</span>
+            <span class="text-gray-400 text-lg line-through ml-2">¥35</span>
+            <span class="ml-auto text-sm text-gray-500">已售 356 件</span>
+        </div>
+        <div class="flex items-center space-x-4 text-sm text-gray-600">
+            <span><i class="fas fa-truck mr-1 text-green-600"></i>包邮</span>
+            <span><i class="fas fa-clock mr-1 text-blue-600"></i>今日下单明日达</span>
+            <span><i class="fas fa-shield-alt mr-1 text-purple-600"></i>品质保证</span>
+        </div>
+    </div>
+
+    <!-- 供应商信息 -->
+    <div class="bg-white mt-2 p-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100" alt="供应商" class="w-12 h-12 rounded-full">
+                <div class="ml-3">
+                    <p class="font-medium text-gray-800">XX乳业集团</p>
+                    <p class="text-sm text-gray-500">已被 856 家门店订阅</p>
+                </div>
+            </div>
+            <button class="px-4 py-2 border border-red-500 text-red-500 rounded-lg text-sm">关注</button>
+        </div>
+    </div>
+
+    <!-- 商品详情 -->
+    <div class="bg-white mt-2 p-4">
+        <h3 class="font-bold text-gray-800 mb-4">商品详情</h3>
+        <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=800" alt="详情" class="w-full rounded-lg mb-4">
+        <p class="text-gray-600 leading-relaxed mb-4">
+            采用有机牧场优质奶源，全程冷链运输，保证新鲜度。产品通过有机认证，不含任何添加剂，是您健康生活的最佳选择。
+        </p>
+        <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=800" alt="详情" class="w-full rounded-lg">
+    </div>
+
+    <!-- 底部操作栏 -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 max-w-[480px] mx-auto">
+        <div class="flex items-center space-x-3">
+            <button class="flex-1 bg-gradient-to-r from-orange-400 to-orange-500 text-white py-3 rounded-lg font-bold">
+                <i class="fas fa-shopping-cart mr-2"></i>加入购物车
+            </button>
+            <button class="flex-1 bg-gradient-to-r from-red-500 to-red-600 text-white py-3 rounded-lg font-bold">
+                <i class="fas fa-bolt mr-2"></i>立即购买
+            </button>
+        </div>
+    </div>
+
+    <!-- 广告弹窗样式1：视频广告（强制观看5秒） -->
+    <div id="adModal1" class="hidden fixed inset-0 bg-black z-50 modal-overlay">
+        <div class="w-full h-full flex flex-col">
+            <!-- 顶部信息栏 -->
+            <div class="bg-black bg-opacity-60 px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center text-white">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100" alt="品牌" class="w-8 h-8 rounded-full mr-3">
+                    <div>
+                        <p class="font-bold text-sm">XX乳业</p>
+                        <p class="text-xs text-gray-300">广告</p>
+                    </div>
+                </div>
+                <!-- 关闭按钮（倒计时后才能点击） -->
+                <button id="closeBtn1" onclick="skipAd('adModal1')" class="text-white bg-gray-600 px-3 py-1 rounded text-sm cursor-not-allowed" disabled>
+                    <span id="countdown1">5</span>秒后可关闭
+                </button>
+            </div>
+            
+            <!-- 视频广告区域 -->
+            <div class="flex-1 relative bg-black flex items-center justify-center">
+                <!-- 视频播放器 -->
+                <video id="adVideo1" class="w-full h-full object-contain" autoplay muted playsinline>
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                </video>
+                
+                <!-- 视频控制按钮 -->
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                    <button id="playPauseBtn1" onclick="togglePlayPause('adVideo1', 'playPauseBtn1')" class="text-white bg-black bg-opacity-50 w-10 h-10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-pause"></i>
+                    </button>
+                    <div class="flex-1 mx-4">
+                        <div class="bg-gray-600 h-1 rounded-full overflow-hidden">
+                            <div id="videoProgress1" class="bg-red-500 h-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <button onclick="toggleMute('adVideo1', 'muteBtn1')" id="muteBtn1" class="text-white bg-black bg-opacity-50 w-10 h-10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-volume-mute"></i>
+                    </button>
+                </div>
+                
+                <!-- 广告标签 -->
+                <div class="absolute top-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded text-xs font-bold">
+                    广告
+                </div>
+            </div>
+            
+            <!-- 底部广告信息 -->
+            <div class="bg-gradient-to-r from-red-500 to-orange-500 px-4 py-4 text-white">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">看完广告领取 ¥5 红包</h3>
+                        <p class="text-sm text-red-100">购买此商品立减 ¥5</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-3xl font-bold">¥5</p>
+                    </div>
+                </div>
+                <div class="flex items-center text-xs text-red-100">
+                    <i class="fas fa-users mr-2"></i>
+                    <span>已有 1,234 人通过观看广告获得红包</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 广告弹窗样式2：图片广告（强制观看5秒） -->
+    <div id="adModal2" class="hidden fixed inset-0 bg-black z-50 modal-overlay">
+        <div class="w-full h-full flex flex-col">
+            <!-- 顶部信息栏 -->
+            <div class="bg-black bg-opacity-60 px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center text-white">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100" alt="品牌" class="w-8 h-8 rounded-full mr-3">
+                    <div>
+                        <p class="font-bold text-sm">XX乳业</p>
+                        <p class="text-xs text-gray-300">广告</p>
+                    </div>
+                </div>
+                <!-- 关闭按钮（倒计时后才能点击） -->
+                <button id="closeBtn2" onclick="skipAd('adModal2')" class="text-white bg-gray-600 px-3 py-1 rounded text-sm cursor-not-allowed" disabled>
+                    <span id="countdown2">5</span>秒后可关闭
+                </button>
+            </div>
+            
+            <!-- 图片广告区域 -->
+            <div class="flex-1 relative bg-black flex items-center justify-center overflow-hidden">
+                <!-- 图片轮播 -->
+                <div id="imageCarousel2" class="w-full h-full relative">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=1200" alt="广告1" class="w-full h-full object-cover absolute inset-0 carousel-image active">
+                    <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1200" alt="广告2" class="w-full h-full object-cover absolute inset-0 carousel-image">
+                    <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=1200" alt="广告3" class="w-full h-full object-cover absolute inset-0 carousel-image">
+                </div>
+                
+                <!-- 轮播指示器 -->
+                <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                    <div class="w-2 h-2 bg-white rounded-full carousel-dot active"></div>
+                    <div class="w-2 h-2 bg-white bg-opacity-50 rounded-full carousel-dot"></div>
+                    <div class="w-2 h-2 bg-white bg-opacity-50 rounded-full carousel-dot"></div>
+                </div>
+                
+                <!-- 广告标签 -->
+                <div class="absolute top-4 left-4 bg-yellow-500 text-black px-3 py-1 rounded text-xs font-bold">
+                    广告
+                </div>
+                
+                <!-- 广告文案覆盖层 -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent flex items-end">
+                    <div class="p-6 text-white w-full">
+                        <h2 class="text-2xl font-bold mb-2">有机纯牛奶 限时特惠</h2>
+                        <p class="text-sm text-gray-300 mb-3">纯天然有机牧场，无添加剂，营养丰富</p>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-3xl font-bold text-red-400">¥28</span>
+                            <span class="text-lg text-gray-400 line-through">¥35</span>
+                            <span class="bg-red-500 px-3 py-1 rounded text-sm">限时7折</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 底部广告信息 -->
+            <div class="bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-4 text-white">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 class="font-bold text-lg mb-1">看完广告领取 100 积分</h3>
+                        <p class="text-sm text-purple-100">1积分=0.1元，可抵扣 ¥10</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-3xl font-bold">100</p>
+                        <p class="text-xs">积分</p>
+                    </div>
+                </div>
+                <div class="flex items-center text-xs text-purple-100">
+                    <i class="fas fa-users mr-2"></i>
+                    <span>已有 2,567 人通过观看广告获得积分</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 奖励通知弹窗 - 简化版 -->
+    <div id="rewardModal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-[60]">
+        <div class="bg-white rounded-3xl p-8 max-w-sm mx-4 text-center relative reward-popup">
+            <!-- 礼花动画背景 -->
+            <div class="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none">
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+            </div>
+            
+            <!-- 内容 -->
+            <div class="relative z-10">
+                <!-- 成功图标 -->
+                <div class="mb-6">
+                    <div class="w-20 h-20 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 success-icon">
+                        <i class="fas fa-gift text-white text-4xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-1">恭喜获得奖励！</h2>
+                </div>
+                
+                <!-- 奖励金额 -->
+                <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-2xl p-6 mb-6">
+                    <div id="rewardAmount" class="text-5xl font-bold text-red-600 mb-2">¥5.00</div>
+                    <p id="rewardDesc" class="text-sm text-gray-600">已放入您的账户</p>
+                </div>
+                
+                <!-- 操作按钮 -->
+                <button onclick="closeRewardModal()" class="w-full bg-gradient-to-r from-red-500 to-orange-500 text-white py-4 rounded-xl font-bold hover:opacity-90 text-lg shadow-lg">
+                    知道了
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 浮动广告入口（右下角） - 测试用 -->
+    <div id="floatingAd" class="fixed bottom-24 right-4 z-40">
+        <button onclick="showRandomAd()" class="relative">
+            <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-500 rounded-full flex items-center justify-center shadow-lg pulse-animation">
+                <i class="fas fa-video text-white text-2xl"></i>
+            </div>
+            <span class="absolute -top-1 -right-1 bg-red-600 text-white text-xs px-2 py-1 rounded-full font-bold">看广告领红包</span>
+        </button>
+    </div>
+
+    <!-- 成功提示Toast -->
+    <div id="successToast" class="hidden fixed top-20 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50">
+        <i class="fas fa-check-circle mr-2"></i>
+        <span id="toastMessage">提示信息</span>
+    </div>
+
+    <div class="h-20"></div>
+
+    <script>
+        // ==================== 全局变量 ====================
+        let countdownTimers = {};
+        let carouselInterval = null;
+        let currentCarouselIndex = 0;
+        
+        // ==================== 配置数据 ====================
+        const adConfig = {
+            // 广告数据
+            ads: [
+                {
+                    id: 'ad_001',
+                    type: 'video',
+                    modalId: 'adModal1',
+                    amount: 5,
+                    rewardType: 'cash',
+                    sponsor: 'XX乳业',
+                    title: '看完广告领取 ¥5 红包',
+                    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+                    duration: 5, // 必须观看5秒
+                    triggerDelay: 3000
+                },
+                {
+                    id: 'ad_002',
+                    type: 'image',
+                    modalId: 'adModal2',
+                    amount: 100,
+                    rewardType: 'points',
+                    sponsor: 'XX乳业',
+                    title: '看完广告领取 100 积分',
+                    images: [
+                        'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=1200',
+                        'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=1200',
+                        'https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=1200'
+                    ],
+                    duration: 5,
+                    triggerDelay: 5000
+                }
+            ],
+            
+            // 用户行为数据
+            userData: {
+                userId: 'user_12345',
+                hasSeenAd: false,
+                lastAdTime: null,
+                adFrequencyLimit: 3, // 每天最多看3次
+                todayAdCount: 0
+            },
+            
+            // 追踪数据
+            tracking: {
+                pageEnterTime: Date.now(),
+                scrollDepth: 0,
+                adImpressions: [],
+                adClicks: []
+            }
+        };
+
+        // ==================== 初始化 ====================
+        window.onload = function() {
+            initAdSystem();
+        };
+
+        function initAdSystem() {
+            // 检查是否已达到今日广告频次限制
+            if (adConfig.userData.todayAdCount >= adConfig.userData.adFrequencyLimit) {
+                console.log('今日广告已达上限');
+                return;
+            }
+            
+            // 根据用户行为智能触发广告
+            trackUserBehavior();
+            
+            // 监听滚动行为
+            window.addEventListener('scroll', handleScroll);
+            
+            // 延迟触发第一个广告（视频广告）
+            setTimeout(() => {
+                if (!adConfig.userData.hasSeenAd) {
+                    showAd('adModal1', adConfig.ads[0]);
+                    adConfig.userData.hasSeenAd = true;
+                    adConfig.userData.todayAdCount++;
+                }
+            }, adConfig.ads[0].triggerDelay);
+        }
+
+        // ==================== 广告展示控制 ====================
+        function showAd(modalId, adData) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            
+            modal.classList.remove('hidden');
+            
+            // 记录曝光
+            trackAdImpression(modalId);
+            
+            // 根据广告类型初始化
+            if (adData.type === 'video') {
+                initVideoAd(modalId, adData);
+            } else if (adData.type === 'image') {
+                initImageAd(modalId, adData);
+            }
+        }
+
+        function closeAdModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('hidden');
+                
+                // 停止视频播放
+                const video = modal.querySelector('video');
+                if (video) {
+                    video.pause();
+                    video.currentTime = 0;
+                }
+                
+                // 清除倒计时
+                if (countdownTimers[modalId]) {
+                    clearInterval(countdownTimers[modalId]);
+                    delete countdownTimers[modalId];
+                }
+                
+                // 清除轮播
+                if (carouselInterval) {
+                    clearInterval(carouselInterval);
+                    carouselInterval = null;
+                }
+            }
+        }
+
+        function showRandomAd() {
+            // 随机显示一个广告
+            const randomIndex = Math.floor(Math.random() * adConfig.ads.length);
+            const ad = adConfig.ads[randomIndex];
+            showAd(ad.modalId, ad);
+        }
+
+        // ==================== 视频广告初始化 ====================
+        function initVideoAd(modalId, adData) {
+            const video = document.getElementById('adVideo1');
+            const countdownEl = document.getElementById('countdown1');
+            const closeBtnEl = document.getElementById('closeBtn1');
+            const progressEl = document.getElementById('videoProgress1');
+            
+            // 重置状态
+            let remainingSeconds = adData.duration;
+            countdownEl.textContent = remainingSeconds;
+            closeBtnEl.disabled = true;
+            closeBtnEl.classList.add('cursor-not-allowed');
+            closeBtnEl.classList.remove('bg-red-500', 'hover:bg-red-600');
+            closeBtnEl.classList.add('bg-gray-600');
+            
+            // 播放视频
+            video.play();
+            
+            // 更新进度条
+            video.addEventListener('timeupdate', function() {
+                const progress = (video.currentTime / video.duration) * 100;
+                progressEl.style.width = progress + '%';
+            });
+            
+            // 倒计时
+            countdownTimers[modalId] = setInterval(() => {
+                remainingSeconds--;
+                countdownEl.textContent = remainingSeconds;
+                
+                if (remainingSeconds <= 0) {
+                    clearInterval(countdownTimers[modalId]);
+                    delete countdownTimers[modalId];
+                    
+                    // 启用关闭按钮
+                    closeBtnEl.disabled = false;
+                    closeBtnEl.classList.remove('cursor-not-allowed', 'bg-gray-600');
+                    closeBtnEl.classList.add('bg-red-500', 'hover:bg-red-600');
+                    closeBtnEl.innerHTML = '<i class="fas fa-times mr-1"></i>关闭广告';
+                    
+                    // 显示奖励通知
+                    showRewardModal(adData);
+                }
+            }, 1000);
+        }
+
+        // ==================== 图片广告初始化 ====================
+        function initImageAd(modalId, adData) {
+            const countdownEl = document.getElementById('countdown2');
+            const closeBtnEl = document.getElementById('closeBtn2');
+            const images = document.querySelectorAll('#imageCarousel2 .carousel-image');
+            const dots = document.querySelectorAll('#imageCarousel2').parentElement.querySelectorAll('.carousel-dot');
+            
+            // 重置状态
+            let remainingSeconds = adData.duration;
+            countdownEl.textContent = remainingSeconds;
+            closeBtnEl.disabled = true;
+            closeBtnEl.classList.add('cursor-not-allowed');
+            closeBtnEl.classList.remove('bg-red-500', 'hover:bg-red-600');
+            closeBtnEl.classList.add('bg-gray-600');
+            
+            // 重置轮播
+            currentCarouselIndex = 0;
+            images.forEach((img, index) => {
+                img.classList.toggle('active', index === 0);
+            });
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === 0);
+            });
+            
+            // 启动图片轮播（每2秒切换）
+            carouselInterval = setInterval(() => {
+                currentCarouselIndex = (currentCarouselIndex + 1) % images.length;
+                
+                images.forEach((img, index) => {
+                    img.classList.toggle('active', index === currentCarouselIndex);
+                });
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentCarouselIndex);
+                });
+            }, 2000);
+            
+            // 倒计时
+            countdownTimers[modalId] = setInterval(() => {
+                remainingSeconds--;
+                countdownEl.textContent = remainingSeconds;
+                
+                if (remainingSeconds <= 0) {
+                    clearInterval(countdownTimers[modalId]);
+                    delete countdownTimers[modalId];
+                    
+                    // 停止轮播
+                    if (carouselInterval) {
+                        clearInterval(carouselInterval);
+                        carouselInterval = null;
+                    }
+                    
+                    // 启用关闭按钮
+                    closeBtnEl.disabled = false;
+                    closeBtnEl.classList.remove('cursor-not-allowed', 'bg-gray-600');
+                    closeBtnEl.classList.add('bg-red-500', 'hover:bg-red-600');
+                    closeBtnEl.innerHTML = '<i class="fas fa-times mr-1"></i>关闭广告';
+                    
+                    // 显示奖励通知
+                    showRewardModal(adData);
+                }
+            }, 1000);
+        }
+
+        // ==================== 跳过广告（倒计时结束后才能点击） ====================
+        function skipAd(modalId) {
+            const closeBtn = modalId === 'adModal1' ? document.getElementById('closeBtn1') : document.getElementById('closeBtn2');
+            
+            // 检查是否可以关闭
+            if (closeBtn.disabled) {
+                showToast('请观看完广告后再关闭');
+                return;
+            }
+            
+            // 记录点击
+            trackAdClick(modalId);
+            
+            // 关闭广告
+            closeAdModal(modalId);
+        }
+
+        // ==================== 显示奖励通知 ====================
+        function showRewardModal(adData) {
+            const rewardModal = document.getElementById('rewardModal');
+            const rewardAmountEl = document.getElementById('rewardAmount');
+            const rewardDescEl = document.getElementById('rewardDesc');
+            
+            // 设置奖励信息
+            if (adData.rewardType === 'cash') {
+                rewardAmountEl.textContent = `¥${adData.amount.toFixed(2)}`;
+                rewardDescEl.textContent = '已放入您的账户';
+            } else {
+                rewardAmountEl.textContent = `${adData.amount} 积分`;
+                rewardDescEl.textContent = '已放入您的账户';
+            }
+            
+            // 显示弹窗
+            rewardModal.classList.remove('hidden');
+            
+            // 模拟分成结算（后台处理）
+            calculateRevenue(adData.amount, adData.rewardType);
+        }
+
+        // ==================== 关闭奖励通知 ====================
+        function closeRewardModal() {
+            const rewardModal = document.getElementById('rewardModal');
+            rewardModal.classList.add('hidden');
+        }
+
+        // ==================== 视频控制功能 ====================
+        function togglePlayPause(videoId, btnId) {
+            const video = document.getElementById(videoId);
+            const btn = document.getElementById(btnId);
+            
+            if (video.paused) {
+                video.play();
+                btn.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                video.pause();
+                btn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        }
+
+        function toggleMute(videoId, btnId) {
+            const video = document.getElementById(videoId);
+            const btn = document.getElementById(btnId);
+            
+            video.muted = !video.muted;
+            
+            if (video.muted) {
+                btn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            } else {
+                btn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            }
+        }
+
+        // ==================== 用户行为追踪 ====================
+        function trackUserBehavior() {
+            // 追踪页面停留时间
+            setInterval(() => {
+                const stayTime = Date.now() - adConfig.tracking.pageEnterTime;
+                console.log('页面停留时间:', Math.floor(stayTime / 1000), '秒');
+            }, 5000);
+        }
+
+        function handleScroll() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            
+            adConfig.tracking.scrollDepth = Math.max(adConfig.tracking.scrollDepth, scrollPercent);
+        }
+
+        function trackAdImpression(modalId) {
+            const impression = {
+                adId: modalId,
+                timestamp: Date.now(),
+                userId: adConfig.userData.userId
+            };
+            adConfig.tracking.adImpressions.push(impression);
+            
+            // 发送到服务器
+            console.log('广告曝光:', impression);
+            // fetch('/api/ad/impression', { method: 'POST', body: JSON.stringify(impression) });
+        }
+
+        function trackAdClick(modalId) {
+            const click = {
+                adId: modalId,
+                timestamp: Date.now(),
+                userId: adConfig.userData.userId
+            };
+            adConfig.tracking.adClicks.push(click);
+            
+            // 发送到服务器
+            console.log('广告点击:', click);
+            // fetch('/api/ad/click', { method: 'POST', body: JSON.stringify(click) });
+        }
+
+        // ==================== 收益计算 ====================
+        function calculateRevenue(amount, type) {
+            const cashValue = type === 'cash' ? amount : amount * 0.1;
+            
+            const revenue = {
+                member: cashValue * 0.7,      // 会员得70%
+                store: cashValue * 0.2,       // 门店得20%
+                platform: cashValue * 0.1,    // 平台得10%
+                supplier: -cashValue          // 供应商支出
+            };
+            
+            console.log('收益分成:', revenue);
+            console.log(`会员获得: ¥${revenue.member.toFixed(2)}`);
+            console.log(`门店获得: ¥${revenue.store.toFixed(2)}`);
+            console.log(`平台获得: ¥${revenue.platform.toFixed(2)}`);
+            console.log(`供应商支出: ¥${Math.abs(revenue.supplier).toFixed(2)}`);
+        }
+
+        // ==================== 更新商品价格 ====================
+        function updateProductPrice(discount) {
+            // 这里可以更新页面上的价格显示
+            console.log(`商品价格已减免 ¥${discount}`);
+        }
+
+        // ==================== Toast提示 ====================
+        function showToast(message) {
+            const toast = document.getElementById('successToast');
+            const messageEl = document.getElementById('toastMessage');
+            
+            messageEl.textContent = message;
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // ==================== 页面离开追踪 ====================
+        window.addEventListener('beforeunload', function() {
+            const stayTime = Date.now() - adConfig.tracking.pageEnterTime;
+            console.log('用户离开页面，总停留时间:', Math.floor(stayTime / 1000), '秒');
+            console.log('最大滚动深度:', adConfig.tracking.scrollDepth.toFixed(2), '%');
+            console.log('广告曝光次数:', adConfig.tracking.adImpressions.length);
+            console.log('广告点击次数:', adConfig.tracking.adClicks.length);
+            
+            // 发送统计数据到服务器
+            // navigator.sendBeacon('/api/analytics', JSON.stringify(adConfig.tracking));
+        });
+    </script>
+</body>
+</html>
+
+

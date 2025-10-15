@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>门店管理 - 慈善超市总后台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+        <!-- 侧边栏 -->
+        <aside class="w-64 bg-gradient-to-b from-blue-600 to-blue-800 text-white flex-shrink-0">
+            <div class="p-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fas fa-heart text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">慈善超市</h1>
+                        <p class="text-blue-200 text-xs">总后台管理系统</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="mt-6">
+                <a href="index.html" class="flex items-center px-6 py-3 hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-dashboard w-5"></i>
+                    <span class="ml-3">数据仪表盘</span>
+                </a>
+                <a href="ad-review.html" class="flex items-center px-6 py-3 hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-ad w-5"></i>
+                    <span class="ml-3">广告审核</span>
+                    <span class="ml-auto bg-red-500 text-xs px-2 py-1 rounded-full">12</span>
+                </a>
+                <a href="suppliers.html" class="flex items-center px-6 py-3 hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-truck w-5"></i>
+                    <span class="ml-3">供应商管理</span>
+                </a>
+                <a href="stores.html" class="flex items-center px-6 py-3 bg-blue-700 border-l-4 border-white">
+                    <i class="fas fa-store w-5"></i>
+                    <span class="ml-3">门店管理</span>
+                </a>
+                <a href="settlement.html" class="flex items-center px-6 py-3 hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-money-bill-wave w-5"></i>
+                    <span class="ml-3">分成结算</span>
+                </a>
+                <a href="anti-fraud.html" class="flex items-center px-6 py-3 hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-shield-alt w-5"></i>
+                    <span class="ml-3">反作弊监控</span>
+                </a>
+                <a href="reports.html" class="flex items-center px-6 py-3 hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-chart-line w-5"></i>
+                    <span class="ml-3">数据报表</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 overflow-y-auto">
+            <header class="bg-white shadow-sm sticky top-0 z-10">
+                <div class="flex items-center justify-between px-8 py-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">门店管理</h2>
+                        <p class="text-gray-500 text-sm">管理全国66000+慈善超市门店</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">
+                            <i class="fas fa-file-excel mr-2"></i>导出数据
+                        </button>
+                        <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                            <i class="fas fa-map-marked-alt mr-2"></i>地图视图
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-8">
+                <!-- 统计卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-store text-blue-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">66,830</h3>
+                        <p class="text-gray-500 text-sm">门店总数</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check-circle text-green-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-green-600">46,830</h3>
+                        <p class="text-gray-500 text-sm">活跃门店</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shopping-cart text-purple-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-purple-600">256,789</h3>
+                        <p class="text-gray-500 text-sm">今日订单</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-dollar-sign text-yellow-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-yellow-600">¥2.5M</h3>
+                        <p class="text-gray-500 text-sm">今日收益</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-red-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-red-600">8.9M</h3>
+                        <p class="text-gray-500 text-sm">会员总数</p>
+                    </div>
+                </div>
+
+                <!-- 搜索筛选 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                        <input type="text" placeholder="搜索门店名称..." class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <select class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option>全国</option>
+                            <option>北京市</option>
+                            <option>上海市</option>
+                            <option>广东省</option>
+                        </select>
+                        <select class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option>全部状态</option>
+                            <option>正常营业</option>
+                            <option>暂停营业</option>
+                        </select>
+                        <select class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option>订阅商品数</option>
+                            <option>0-50</option>
+                            <option>51-100</option>
+                            <option>100+</option>
+                        </select>
+                        <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">搜索</button>
+                    </div>
+                </div>
+
+                <!-- 门店列表 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 门店卡片 1 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=600" alt="门店" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-3">
+                                <h3 class="text-lg font-bold text-gray-800">朝阳社区慈善超市</h3>
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">营业中</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-4">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                北京市朝阳区建国路88号
+                            </p>
+                            <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                                <div>
+                                    <p class="text-2xl font-bold text-blue-600">236</p>
+                                    <p class="text-xs text-gray-500">订阅商品</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-green-600">3,562</p>
+                                    <p class="text-xs text-gray-500">会员数</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-yellow-600">¥8.5K</p>
+                                    <p class="text-xs text-gray-500">今日收益</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm">
+                                    <i class="fas fa-eye mr-1"></i>查看
+                                </button>
+                                <button class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                                    <i class="fas fa-chart-bar mr-1"></i>数据
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 门店卡片 2 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=600" alt="门店" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-3">
+                                <h3 class="text-lg font-bold text-gray-800">海淀爱心超市</h3>
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">营业中</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-4">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                北京市海淀区中关村大街1号
+                            </p>
+                            <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                                <div>
+                                    <p class="text-2xl font-bold text-blue-600">198</p>
+                                    <p class="text-xs text-gray-500">订阅商品</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-green-600">2,890</p>
+                                    <p class="text-xs text-gray-500">会员数</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-yellow-600">¥7.2K</p>
+                                    <p class="text-xs text-gray-500">今日收益</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm">
+                                    <i class="fas fa-eye mr-1"></i>查看
+                                </button>
+                                <button class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                                    <i class="fas fa-chart-bar mr-1"></i>数据
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 门店卡片 3 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=600" alt="门店" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-3">
+                                <h3 class="text-lg font-bold text-gray-800">东城公益超市</h3>
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">营业中</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-4">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                北京市东城区王府井大街138号
+                            </p>
+                            <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                                <div>
+                                    <p class="text-2xl font-bold text-blue-600">187</p>
+                                    <p class="text-xs text-gray-500">订阅商品</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-green-600">2,456</p>
+                                    <p class="text-xs text-gray-500">会员数</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-yellow-600">¥6.8K</p>
+                                    <p class="text-xs text-gray-500">今日收益</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm">
+                                    <i class="fas fa-eye mr-1"></i>查看
+                                </button>
+                                <button class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                                    <i class="fas fa-chart-bar mr-1"></i>数据
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 门店卡片 4 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600" alt="门店" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-3">
+                                <h3 class="text-lg font-bold text-gray-800">西城慈善购物中心</h3>
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">营业中</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-4">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                北京市西城区西单北大街120号
+                            </p>
+                            <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                                <div>
+                                    <p class="text-2xl font-bold text-blue-600">165</p>
+                                    <p class="text-xs text-gray-500">订阅商品</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-green-600">2,123</p>
+                                    <p class="text-xs text-gray-500">会员数</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-yellow-600">¥5.9K</p>
+                                    <p class="text-xs text-gray-500">今日收益</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm">
+                                    <i class="fas fa-eye mr-1"></i>查看
+                                </button>
+                                <button class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                                    <i class="fas fa-chart-bar mr-1"></i>数据
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 门店卡片 5 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1601598851547-4302969d0614?w=600" alt="门店" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-3">
+                                <h3 class="text-lg font-bold text-gray-800">丰台社区服务中心</h3>
+                                <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs">休息中</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-4">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                北京市丰台区丰台路88号
+                            </p>
+                            <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                                <div>
+                                    <p class="text-2xl font-bold text-blue-600">142</p>
+                                    <p class="text-xs text-gray-500">订阅商品</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-green-600">1,856</p>
+                                    <p class="text-xs text-gray-500">会员数</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-yellow-600">¥4.8K</p>
+                                    <p class="text-xs text-gray-500">今日收益</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm">
+                                    <i class="fas fa-eye mr-1"></i>查看
+                                </button>
+                                <button class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                                    <i class="fas fa-chart-bar mr-1"></i>数据
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 门店卡片 6 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                        <img src="https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?w=600" alt="门店" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-3">
+                                <h3 class="text-lg font-bold text-gray-800">石景山爱心驿站</h3>
+                                <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">营业中</span>
+                            </div>
+                            <p class="text-gray-500 text-sm mb-4">
+                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                北京市石景山区石景山路56号
+                            </p>
+                            <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                                <div>
+                                    <p class="text-2xl font-bold text-blue-600">128</p>
+                                    <p class="text-xs text-gray-500">订阅商品</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-green-600">1,678</p>
+                                    <p class="text-xs text-gray-500">会员数</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-yellow-600">¥4.2K</p>
+                                    <p class="text-xs text-gray-500">今日收益</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="flex-1 px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 text-sm">
+                                    <i class="fas fa-eye mr-1"></i>查看
+                                </button>
+                                <button class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                                    <i class="fas fa-chart-bar mr-1"></i>数据
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 分页 -->
+                <div class="mt-8 flex items-center justify-center space-x-2">
+                    <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">上一页</button>
+                    <button class="px-4 py-2 bg-blue-500 text-white rounded-lg">1</button>
+                    <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">2</button>
+                    <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">3</button>
+                    <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">...</button>
+                    <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">下一页</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+
+

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创建广告 - 供应商后台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+        <!-- 侧边栏（复用） -->
+        <aside class="w-64 bg-gradient-to-b from-purple-600 to-purple-800 text-white flex-shrink-0">
+            <div class="p-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fas fa-truck text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">慈善超市</h1>
+                        <p class="text-purple-200 text-xs">供应商管理后台</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="mt-6">
+                <a href="index.html" class="flex items-center px-6 py-3 hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-dashboard w-5"></i>
+                    <span class="ml-3">数据仪表盘</span>
+                </a>
+                <a href="products.html" class="flex items-center px-6 py-3 hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-box w-5"></i>
+                    <span class="ml-3">商品管理</span>
+                </a>
+                <a href="subscriptions.html" class="flex items-center px-6 py-3 hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-store w-5"></i>
+                    <span class="ml-3">订阅数据</span>
+                </a>
+                <a href="advertising.html" class="flex items-center px-6 py-3 bg-purple-700 border-l-4 border-white">
+                    <i class="fas fa-ad w-5"></i>
+                    <span class="ml-3">广告投放</span>
+                </a>
+                <a href="analytics.html" class="flex items-center px-6 py-3 hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-chart-bar w-5"></i>
+                    <span class="ml-3">数据分析</span>
+                </a>
+                <a href="finance.html" class="flex items-center px-6 py-3 hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-wallet w-5"></i>
+                    <span class="ml-3">财务结算</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 overflow-y-auto">
+            <header class="bg-white shadow-sm">
+                <div class="flex items-center justify-between px-8 py-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">创建广告</h2>
+                        <p class="text-gray-500 text-sm">设置您的广告投放计划</p>
+                    </div>
+                    <a href="advertising.html" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+                        <i class="fas fa-arrow-left mr-2"></i>返回列表
+                    </a>
+                </div>
+            </header>
+
+            <div class="p-8 max-w-5xl mx-auto">
+                <!-- 创建步骤指示 -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1 flex items-center">
+                            <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">1</div>
+                            <div class="flex-1 h-1 bg-purple-500 mx-2"></div>
+                        </div>
+                        <div class="flex-1 flex items-center">
+                            <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">2</div>
+                            <div class="flex-1 h-1 bg-purple-500 mx-2"></div>
+                        </div>
+                        <div class="flex-1 flex items-center">
+                            <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">3</div>
+                            <div class="flex-1 h-1 bg-gray-300 mx-2"></div>
+                        </div>
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 font-bold">4</div>
+                    </div>
+                    <div class="flex justify-between mt-2 text-sm">
+                        <span class="text-purple-600 font-medium">基本信息</span>
+                        <span class="text-purple-600 font-medium">投放设置</span>
+                        <span class="text-purple-600 font-medium">预算设置</span>
+                        <span class="text-gray-500">完成</span>
+                    </div>
+                </div>
+
+                <form class="space-y-6">
+                    <!-- 广告基本信息 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-6">1. 广告基本信息</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">广告名称 <span class="text-red-500">*</span></label>
+                                <input type="text" placeholder="请输入广告名称" class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">广告类型 <span class="text-red-500">*</span></label>
+                                <div class="grid grid-cols-3 gap-4">
+                                    <label class="border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-purple-500 transition-colors">
+                                        <input type="radio" name="ad_type" value="cash" class="hidden">
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                                <i class="fas fa-dollar-sign text-red-600 text-xl"></i>
+                                            </div>
+                                            <p class="font-medium text-gray-800">现金红包广告</p>
+                                            <p class="text-sm text-gray-500 mt-1">促销活动、新品推广</p>
+                                        </div>
+                                    </label>
+                                    <label class="border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-purple-500 transition-colors">
+                                        <input type="radio" name="ad_type" value="points" class="hidden">
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                                <i class="fas fa-coins text-yellow-600 text-xl"></i>
+                                            </div>
+                                            <p class="font-medium text-gray-800">积分红包广告</p>
+                                            <p class="text-sm text-gray-500 mt-1">会员激活、复购激励</p>
+                                        </div>
+                                    </label>
+                                    <label class="border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-purple-500 transition-colors">
+                                        <input type="radio" name="ad_type" value="product" class="hidden">
+                                        <div class="text-center">
+                                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                                <i class="fas fa-box text-purple-600 text-xl"></i>
+                                            </div>
+                                            <p class="font-medium text-gray-800">商品推广广告</p>
+                                            <p class="text-sm text-gray-500 mt-1">商品定向推广</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">广告图片 <span class="text-red-500">*</span></label>
+                                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-purple-500 transition-colors cursor-pointer">
+                                    <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                                    <p class="text-gray-600">点击上传或拖拽图片到此处</p>
+                                    <p class="text-sm text-gray-500 mt-1">建议尺寸：750×400 像素，支持 JPG、PNG 格式</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">广告文案 <span class="text-red-500">*</span></label>
+                                <textarea rows="4" placeholder="请输入广告文案..." class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+                                <p class="text-sm text-gray-500 mt-1">0/200 字</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 投放设置 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-6">2. 投放设置</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">投放时间 <span class="text-red-500">*</span></label>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <input type="date" class="border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                    <input type="date" class="border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-3">定向策略 <span class="text-red-500">*</span></label>
+                                
+                                <!-- 地理围栏定向 -->
+                                <div class="border rounded-lg p-4 mb-4">
+                                    <div class="flex items-center mb-3">
+                                        <input type="checkbox" id="geo" class="w-5 h-5 text-purple-600 rounded">
+                                        <label for="geo" class="ml-2 font-medium text-gray-800">地理围栏定向</label>
+                                    </div>
+                                    <div class="grid grid-cols-4 gap-2">
+                                        <button type="button" class="px-4 py-2 border rounded-lg hover:bg-purple-50 text-sm">全国</button>
+                                        <button type="button" class="px-4 py-2 border rounded-lg hover:bg-purple-50 text-sm">北京市</button>
+                                        <button type="button" class="px-4 py-2 border rounded-lg hover:bg-purple-50 text-sm">上海市</button>
+                                        <button type="button" class="px-4 py-2 border rounded-lg hover:bg-purple-50 text-sm">广东省</button>
+                                        <button type="button" class="px-4 py-2 border rounded-lg hover:bg-purple-50 text-sm">江苏省</button>
+                                        <button type="button" class="px-4 py-2 border rounded-lg hover:bg-purple-50 text-sm">浙江省</button>
+                                        <button type="button" class="px-4 py-2 border rounded-lg hover:bg-purple-50 text-sm">山东省</button>
+                                        <button type="button" class="px-4 py-2 border rounded-lg hover:bg-purple-50 text-sm">更多...</button>
+                                    </div>
+                                </div>
+
+                                <!-- 订阅关系定向 -->
+                                <div class="border rounded-lg p-4 mb-4">
+                                    <div class="flex items-center mb-3">
+                                        <input type="checkbox" id="subscription" class="w-5 h-5 text-purple-600 rounded">
+                                        <label for="subscription" class="ml-2 font-medium text-gray-800">订阅关系定向</label>
+                                    </div>
+                                    <select class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                        <option>选择商品...</option>
+                                        <option>有机纯牛奶 1L (856家门店订阅)</option>
+                                        <option>低脂酸奶 200ml×12 (723家门店订阅)</option>
+                                        <option>儿童奶酪棒 500g (645家门店订阅)</option>
+                                    </select>
+                                </div>
+
+                                <!-- 用户行为定向 -->
+                                <div class="border rounded-lg p-4">
+                                    <div class="flex items-center mb-3">
+                                        <input type="checkbox" id="behavior" class="w-5 h-5 text-purple-600 rounded">
+                                        <label for="behavior" class="ml-2 font-medium text-gray-800">用户行为定向</label>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-2">
+                                        <label class="border rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                            <input type="checkbox" class="mr-2">
+                                            <span class="text-sm">新注册用户</span>
+                                        </label>
+                                        <label class="border rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                            <input type="checkbox" class="mr-2">
+                                            <span class="text-sm">高活跃用户</span>
+                                        </label>
+                                        <label class="border rounded-lg p-3 cursor-pointer hover:bg-purple-50">
+                                            <input type="checkbox" class="mr-2">
+                                            <span class="text-sm">高消费用户</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 预算设置 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-6">3. 预算设置</h3>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">投放预算 <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-3 text-gray-500">¥</span>
+                                    <input type="number" placeholder="0.00" class="w-full border rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                </div>
+                                <p class="text-sm text-gray-500 mt-2">
+                                    <i class="fas fa-info-circle mr-1"></i>
+                                    预算分配：平台 10%，门店 20%，会员 70%
+                                </p>
+                            </div>
+
+                            <div class="bg-purple-50 rounded-lg p-4">
+                                <h4 class="font-medium text-gray-800 mb-3">预算预览</h4>
+                                <div class="grid grid-cols-3 gap-4 text-center">
+                                    <div>
+                                        <p class="text-sm text-gray-600 mb-1">会员红包</p>
+                                        <p class="text-2xl font-bold text-purple-600">¥70,000</p>
+                                        <p class="text-xs text-gray-500">70%</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-600 mb-1">门店分成</p>
+                                        <p class="text-2xl font-bold text-green-600">¥20,000</p>
+                                        <p class="text-xs text-gray-500">20%</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-600 mb-1">平台服务费</p>
+                                        <p class="text-2xl font-bold text-blue-600">¥10,000</p>
+                                        <p class="text-xs text-gray-500">10%</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="flex justify-between">
+                        <button type="button" class="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                            <i class="fas fa-save mr-2"></i>保存草稿
+                        </button>
+                        <div class="flex space-x-3">
+                            <button type="button" class="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">取消</button>
+                            <button type="submit" class="px-6 py-3 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-colors">
+                                <i class="fas fa-paper-plane mr-2"></i>提交审核
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+
+

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>供应商管理 - 慈善超市总后台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+        <!-- 侧边栏（复用） -->
+        <aside class="w-64 bg-gradient-to-b from-blue-600 to-blue-800 text-white flex-shrink-0">
+            <div class="p-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fas fa-heart text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">慈善超市</h1>
+                        <p class="text-blue-200 text-xs">总后台管理系统</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="mt-6">
+                <a href="index.html" class="flex items-center px-6 py-3 hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-dashboard w-5"></i>
+                    <span class="ml-3">数据仪表盘</span>
+                </a>
+                <a href="ad-review.html" class="flex items-center px-6 py-3 hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-ad w-5"></i>
+                    <span class="ml-3">广告审核</span>
+                    <span class="ml-auto bg-red-500 text-xs px-2 py-1 rounded-full">12</span>
+                </a>
+                <a href="suppliers.html" class="flex items-center px-6 py-3 bg-blue-700 border-l-4 border-white">
+                    <i class="fas fa-truck w-5"></i>
+                    <span class="ml-3">供应商管理</span>
+                </a>
+                <a href="stores.html" class="flex items-center px-6 py-3 hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-store w-5"></i>
+                    <span class="ml-3">门店管理</span>
+                </a>
+                <a href="settlement.html" class="flex items-center px-6 py-3 hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-money-bill-wave w-5"></i>
+                    <span class="ml-3">分成结算</span>
+                </a>
+                <a href="anti-fraud.html" class="flex items-center px-6 py-3 hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-shield-alt w-5"></i>
+                    <span class="ml-3">反作弊监控</span>
+                </a>
+                <a href="reports.html" class="flex items-center px-6 py-3 hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-chart-line w-5"></i>
+                    <span class="ml-3">数据报表</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 overflow-y-auto">
+            <header class="bg-white shadow-sm sticky top-0 z-10">
+                <div class="flex items-center justify-between px-8 py-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">供应商管理</h2>
+                        <p class="text-gray-500 text-sm">管理平台所有供应商及其商品发布情况</p>
+                    </div>
+                    <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>添加供应商
+                    </button>
+                </div>
+            </header>
+
+            <div class="p-8">
+                <!-- 统计卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm mb-1">总供应商数</p>
+                                <h3 class="text-3xl font-bold text-gray-800">1,256</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-truck text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm mb-1">活跃供应商</p>
+                                <h3 class="text-3xl font-bold text-green-600">892</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-check-circle text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm mb-1">待审核资质</p>
+                                <h3 class="text-3xl font-bold text-yellow-600">23</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-clock text-yellow-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm mb-1">商品总数</p>
+                                <h3 class="text-3xl font-bold text-purple-600">15,678</h3>
+                            </div>
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-box text-purple-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 搜索和筛选 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-1">
+                            <input type="text" placeholder="搜索供应商名称、联系人..." class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <select class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option>全部状态</option>
+                            <option>正常</option>
+                            <option>待审核</option>
+                            <option>已禁用</option>
+                        </select>
+                        <select class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option>全部类别</option>
+                            <option>生鲜食品</option>
+                            <option>日用百货</option>
+                            <option>母婴用品</option>
+                        </select>
+                        <button class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors">搜索</button>
+                    </div>
+                </div>
+
+                <!-- 供应商列表 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">供应商信息</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">联系方式</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">商品数量</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">广告投放</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">状态</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=100" alt="供应商" class="w-12 h-12 rounded-lg object-cover">
+                                        <div class="ml-4">
+                                            <h4 class="font-medium text-gray-800">XX乳业集团</h4>
+                                            <p class="text-sm text-gray-500">ID: SUP001256</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-gray-800">张经理</p>
+                                    <p class="text-sm text-gray-500">13800138000</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="font-medium text-gray-800">236 个</p>
+                                    <p class="text-sm text-gray-500">订阅：2,350家门店</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="font-medium text-green-600">¥580,000</p>
+                                    <p class="text-sm text-gray-500">本月投放</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">正常</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2">
+                                        <button class="text-blue-600 hover:text-blue-700"><i class="fas fa-eye"></i></button>
+                                        <button class="text-green-600 hover:text-green-700"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-600 hover:text-red-700"><i class="fas fa-ban"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=100" alt="供应商" class="w-12 h-12 rounded-lg object-cover">
+                                        <div class="ml-4">
+                                            <h4 class="font-medium text-gray-800">YY食品有限公司</h4>
+                                            <p class="text-sm text-gray-500">ID: SUP001189</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-gray-800">李总</p>
+                                    <p class="text-sm text-gray-500">13900139000</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="font-medium text-gray-800">198 个</p>
+                                    <p class="text-sm text-gray-500">订阅：1,856家门店</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="font-medium text-green-600">¥420,000</p>
+                                    <p class="text-sm text-gray-500">本月投放</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">正常</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2">
+                                        <button class="text-blue-600 hover:text-blue-700"><i class="fas fa-eye"></i></button>
+                                        <button class="text-green-600 hover:text-green-700"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-600 hover:text-red-700"><i class="fas fa-ban"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=100" alt="供应商" class="w-12 h-12 rounded-lg object-cover">
+                                        <div class="ml-4">
+                                            <h4 class="font-medium text-gray-800">ZZ农业科技</h4>
+                                            <p class="text-sm text-gray-500">ID: SUP001078</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-gray-800">王先生</p>
+                                    <p class="text-sm text-gray-500">13700137000</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="font-medium text-gray-800">156 个</p>
+                                    <p class="text-sm text-gray-500">订阅：856家门店</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="font-medium text-green-600">¥280,000</p>
+                                    <p class="text-sm text-gray-500">本月投放</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">正常</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2">
+                                        <button class="text-blue-600 hover:text-blue-700"><i class="fas fa-eye"></i></button>
+                                        <button class="text-green-600 hover:text-green-700"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-600 hover:text-red-700"><i class="fas fa-ban"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=100" alt="供应商" class="w-12 h-12 rounded-lg object-cover">
+                                        <div class="ml-4">
+                                            <h4 class="font-medium text-gray-800">AA日化用品</h4>
+                                            <p class="text-sm text-gray-500">ID: SUP000956</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="text-gray-800">刘女士</p>
+                                    <p class="text-sm text-gray-500">13600136000</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="font-medium text-gray-800">89 个</p>
+                                    <p class="text-sm text-gray-500">订阅：523家门店</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <p class="font-medium text-green-600">¥150,000</p>
+                                    <p class="text-sm text-gray-500">本月投放</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm">待审核</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2">
+                                        <button class="text-blue-600 hover:text-blue-700"><i class="fas fa-eye"></i></button>
+                                        <button class="text-green-600 hover:text-green-700"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-600 hover:text-red-700"><i class="fas fa-ban"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 分页 -->
+                <div class="mt-6 flex items-center justify-between">
+                    <p class="text-gray-600">显示 1-10 条，共 1,256 条记录</p>
+                    <div class="flex space-x-2">
+                        <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">上一页</button>
+                        <button class="px-4 py-2 bg-blue-500 text-white rounded-lg">1</button>
+                        <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">2</button>
+                        <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">3</button>
+                        <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">...</button>
+                        <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">126</button>
+                        <button class="px-4 py-2 border rounded-lg hover:bg-gray-50">下一页</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+
+

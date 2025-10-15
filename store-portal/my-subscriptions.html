@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的订阅 - 门店后台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-64 bg-gradient-to-b from-green-600 to-green-800 text-white flex-shrink-0">
+            <div class="p-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fas fa-store text-green-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">慈善超市</h1>
+                        <p class="text-green-200 text-xs">门店管理后台</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="mt-6">
+                <a href="index.html" class="flex items-center px-6 py-3 hover:bg-green-700 transition-colors">
+                    <i class="fas fa-dashboard w-5"></i>
+                    <span class="ml-3">数据仪表盘</span>
+                </a>
+                <a href="subscribe.html" class="flex items-center px-6 py-3 hover:bg-green-700 transition-colors">
+                    <i class="fas fa-shopping-cart w-5"></i>
+                    <span class="ml-3">商品订阅</span>
+                </a>
+                <a href="my-subscriptions.html" class="flex items-center px-6 py-3 bg-green-700 border-l-4 border-white">
+                    <i class="fas fa-box w-5"></i>
+                    <span class="ml-3">我的订阅</span>
+                </a>
+                <a href="ad-revenue.html" class="flex items-center px-6 py-3 hover:bg-green-700 transition-colors">
+                    <i class="fas fa-coins w-5"></i>
+                    <span class="ml-3">广告收益</span>
+                </a>
+                <a href="sales.html" class="flex items-center px-6 py-3 hover:bg-green-700 transition-colors">
+                    <i class="fas fa-chart-line w-5"></i>
+                    <span class="ml-3">销售统计</span>
+                </a>
+                <a href="finance.html" class="flex items-center px-6 py-3 hover:bg-green-700 transition-colors">
+                    <i class="fas fa-wallet w-5"></i>
+                    <span class="ml-3">财务管理</span>
+                </a>
+            </nav>
+        </aside>
+        <main class="flex-1 overflow-y-auto">
+            <header class="bg-white shadow-sm">
+                <div class="px-8 py-4">
+                    <h2 class="text-2xl font-bold text-gray-800">我的订阅</h2>
+                    <p class="text-gray-500 text-sm">管理已订阅的商品</p>
+                </div>
+            </header>
+            <div class="p-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-3xl font-bold text-blue-600 mb-2">236</h3>
+                        <p class="text-gray-600">订阅商品总数</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-3xl font-bold text-green-600 mb-2">198</h3>
+                        <p class="text-gray-600">在售商品</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-3xl font-bold text-purple-600 mb-2">¥52,300</h3>
+                        <p class="text-gray-600">本月销售佣金</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h3 class="text-3xl font-bold text-orange-600 mb-2">5.2K</h3>
+                        <p class="text-gray-600">本月销售总量</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">商品信息</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">供应商</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">价格</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">本月销量</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">状态</th>
+                                <th class="px-6 py-4 text-left text-sm font-medium text-gray-700">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=100" alt="商品" class="w-12 h-12 rounded-lg object-cover">
+                                        <div class="ml-4">
+                                            <h4 class="font-medium text-gray-800">有机纯牛奶 1L</h4>
+                                            <p class="text-sm text-gray-500">订阅时间：2023-09-15</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-gray-800">XX乳业集团</td>
+                                <td class="px-6 py-4 font-medium text-gray-800">¥28</td>
+                                <td class="px-6 py-4">
+                                    <p class="font-medium text-gray-800">356 件</p>
+                                    <p class="text-sm text-gray-500">佣金：¥9,968</p>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">在售</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <button class="text-red-600 hover:text-red-700">
+                                        <i class="fas fa-times-circle"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+
+

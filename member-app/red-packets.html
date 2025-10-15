@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的红包 - 慈善超市</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            max-width: 480px;
+            margin: 0 auto;
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="bg-gradient-to-r from-red-500 to-orange-500 text-white">
+        <div class="px-4 py-3 flex items-center justify-between">
+            <a href="index.html" class="text-white">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </a>
+            <h1 class="text-lg font-bold">我的红包</h1>
+            <i class="fas fa-history text-xl"></i>
+        </div>
+        <div class="px-4 pb-6">
+            <div class="bg-white bg-opacity-20 rounded-lg p-4 text-center">
+                <p class="text-sm mb-2">累计红包收益</p>
+                <p class="text-3xl font-bold">¥156.50</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tab切换 -->
+    <div class="bg-white px-4">
+        <div class="flex border-b border-gray-200">
+            <button class="flex-1 py-3 text-center font-medium border-b-2 border-red-500 text-red-500">
+                可用 (5)
+            </button>
+            <button class="flex-1 py-3 text-center font-medium text-gray-500">
+                已使用 (12)
+            </button>
+            <button class="flex-1 py-3 text-center font-medium text-gray-500">
+                已过期 (3)
+            </button>
+        </div>
+    </div>
+
+    <!-- 红包列表 -->
+    <div class="p-4 space-y-3">
+        <!-- 现金红包 -->
+        <div class="bg-gradient-to-r from-red-500 to-orange-500 rounded-xl p-4 text-white shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center">
+                    <i class="fas fa-gift text-3xl mr-3"></i>
+                    <div>
+                        <p class="text-2xl font-bold">¥5.00</p>
+                        <p class="text-sm text-red-100">现金红包</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 bg-white text-red-500 rounded-full text-sm font-bold">可用</span>
+            </div>
+            <div class="border-t border-white border-opacity-30 pt-3 flex items-center justify-between">
+                <div class="text-sm">
+                    <p class="text-red-100">来源：XX乳业赞助</p>
+                    <p class="text-red-100">有效期至：2023-12-31</p>
+                </div>
+                <button class="px-4 py-2 bg-white text-red-500 rounded-lg text-sm font-bold">
+                    去使用
+                </button>
+            </div>
+        </div>
+
+        <!-- 积分红包 -->
+        <div class="bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl p-4 text-white shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center">
+                    <i class="fas fa-coins text-3xl mr-3"></i>
+                    <div>
+                        <p class="text-2xl font-bold">500积分</p>
+                        <p class="text-sm text-purple-100">积分红包</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 bg-white text-purple-500 rounded-full text-sm font-bold">可用</span>
+            </div>
+            <div class="border-t border-white border-opacity-30 pt-3 flex items-center justify-between">
+                <div class="text-sm">
+                    <p class="text-purple-100">来源：YY食品赞助</p>
+                    <p class="text-purple-100">有效期至：2023-12-31</p>
+                </div>
+                <button class="px-4 py-2 bg-white text-purple-500 rounded-lg text-sm font-bold">
+                    去使用
+                </button>
+            </div>
+        </div>
+
+        <!-- 现金红包 2 -->
+        <div class="bg-gradient-to-r from-orange-500 to-yellow-500 rounded-xl p-4 text-white shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center">
+                    <i class="fas fa-gift text-3xl mr-3"></i>
+                    <div>
+                        <p class="text-2xl font-bold">¥3.00</p>
+                        <p class="text-sm text-orange-100">现金红包</p>
+                    </div>
+                </div>
+                <span class="px-3 py-1 bg-white text-orange-500 rounded-full text-sm font-bold">可用</span>
+            </div>
+            <div class="border-t border-white border-opacity-30 pt-3 flex items-center justify-between">
+                <div class="text-sm">
+                    <p class="text-orange-100">来源：ZZ农业赞助</p>
+                    <p class="text-orange-100">有效期至：2023-11-30</p>
+                </div>
+                <button class="px-4 py-2 bg-white text-orange-500 rounded-lg text-sm font-bold">
+                    去使用
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示 -->
+    <div class="p-4">
+        <div class="bg-blue-50 rounded-lg p-4 text-sm text-blue-800">
+            <i class="fas fa-info-circle mr-2"></i>
+            红包可在购买商品时自动抵扣，请在有效期内使用
+        </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 max-w-[480px] mx-auto">
+        <div class="grid grid-cols-4 h-16">
+            <a href="index.html" class="flex flex-col items-center justify-center text-gray-600 hover:text-red-600">
+                <i class="fas fa-home text-xl mb-1"></i>
+                <span class="text-xs">首页</span>
+            </a>
+            <a href="points-mall.html" class="flex flex-col items-center justify-center text-gray-600 hover:text-red-600">
+                <i class="fas fa-coins text-xl mb-1"></i>
+                <span class="text-xs">积分</span>
+            </a>
+            <a href="orders.html" class="flex flex-col items-center justify-center text-gray-600 hover:text-red-600">
+                <i class="fas fa-shopping-bag text-xl mb-1"></i>
+                <span class="text-xs">订单</span>
+            </a>
+            <a href="profile.html" class="flex flex-col items-center justify-center text-gray-600 hover:text-red-600">
+                <i class="fas fa-user text-xl mb-1"></i>
+                <span class="text-xs">我的</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="h-20"></div>
+</body>
+</html>
+
+

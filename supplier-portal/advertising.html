@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广告投放 - 供应商后台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen overflow-hidden">
+        <!-- 侧边栏（复用） -->
+        <aside class="w-64 bg-gradient-to-b from-purple-600 to-purple-800 text-white flex-shrink-0">
+            <div class="p-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <i class="fas fa-truck text-purple-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">慈善超市</h1>
+                        <p class="text-purple-200 text-xs">供应商管理后台</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="mt-6">
+                <a href="index.html" class="flex items-center px-6 py-3 hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-dashboard w-5"></i>
+                    <span class="ml-3">数据仪表盘</span>
+                </a>
+                <a href="products.html" class="flex items-center px-6 py-3 hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-box w-5"></i>
+                    <span class="ml-3">商品管理</span>
+                </a>
+                <a href="subscriptions.html" class="flex items-center px-6 py-3 hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-store w-5"></i>
+                    <span class="ml-3">订阅数据</span>
+                </a>
+                <a href="advertising.html" class="flex items-center px-6 py-3 bg-purple-700 border-l-4 border-white">
+                    <i class="fas fa-ad w-5"></i>
+                    <span class="ml-3">广告投放</span>
+                    <span class="ml-auto bg-green-500 text-xs px-2 py-1 rounded-full">3</span>
+                </a>
+                <a href="analytics.html" class="flex items-center px-6 py-3 hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-chart-bar w-5"></i>
+                    <span class="ml-3">数据分析</span>
+                </a>
+                <a href="finance.html" class="flex items-center px-6 py-3 hover:bg-purple-700 transition-colors">
+                    <i class="fas fa-wallet w-5"></i>
+                    <span class="ml-3">财务结算</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 overflow-y-auto">
+            <header class="bg-white shadow-sm sticky top-0 z-10">
+                <div class="flex items-center justify-between px-8 py-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">广告投放管理</h2>
+                        <p class="text-gray-500 text-sm">创建和管理您的广告投放计划</p>
+                    </div>
+                    <a href="create-ad.html" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                        <i class="fas fa-plus mr-2"></i>创建新广告
+                    </a>
+                </div>
+            </header>
+
+            <div class="p-8">
+                <!-- 投放概况 -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-ad text-blue-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">8</h3>
+                        <p class="text-gray-500 text-sm">广告总数</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-play-circle text-green-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-green-600">3</h3>
+                        <p class="text-gray-500 text-sm">投放中</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-dollar-sign text-purple-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-purple-600">¥580K</h3>
+                        <p class="text-gray-500 text-sm">本月消耗</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-mouse-pointer text-orange-600"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-orange-600">836K</h3>
+                        <p class="text-gray-500 text-sm">总点击量</p>
+                    </div>
+                </div>
+
+                <!-- 筛选栏 -->
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                        <select class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option>全部状态</option>
+                            <option>投放中</option>
+                            <option>已暂停</option>
+                            <option>已结束</option>
+                            <option>待审核</option>
+                        </select>
+                        <select class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option>全部类型</option>
+                            <option>现金红包广告</option>
+                            <option>积分红包广告</option>
+                            <option>商品推广广告</option>
+                        </select>
+                        <input type="date" class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <input type="text" placeholder="搜索广告名称..." class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                        <button class="px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600">搜索</button>
+                    </div>
+                </div>
+
+                <!-- 广告列表 -->
+                <div class="space-y-6">
+                    <!-- 广告卡片 1 - 投放中 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-start space-x-4">
+                                <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=200" alt="广告" class="w-24 h-24 rounded-lg object-cover">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 mb-2">双11特惠红包活动</h3>
+                                    <div class="flex flex-wrap gap-2 mb-3">
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">
+                                            <i class="fas fa-circle text-xs mr-1"></i>投放中
+                                        </span>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">现金红包广告</span>
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">全国投放</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">投放时间：2023-11-01 至 2023-11-30</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 text-sm">
+                                    <i class="fas fa-pause mr-1"></i>暂停
+                                </button>
+                                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                                    <i class="fas fa-edit mr-1"></i>编辑
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-6 gap-6 mb-4 text-center">
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">预算</p>
+                                <p class="text-lg font-bold text-gray-800">¥100,000</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">已消耗</p>
+                                <p class="text-lg font-bold text-orange-600">¥58,600</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">曝光量</p>
+                                <p class="text-lg font-bold text-blue-600">1.2M</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">点击量</p>
+                                <p class="text-lg font-bold text-green-600">326K</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">点击率</p>
+                                <p class="text-lg font-bold text-purple-600">27.2%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">转化率</p>
+                                <p class="text-lg font-bold text-indigo-600">18.5%</p>
+                            </div>
+                        </div>
+
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                            <div class="bg-orange-500 h-3 rounded-full" style="width: 58.6%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500">预算消耗进度：58.6%</p>
+                    </div>
+
+                    <!-- 广告卡片 2 - 投放中 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-start space-x-4">
+                                <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=200" alt="广告" class="w-24 h-24 rounded-lg object-cover">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 mb-2">新用户积分大礼包</h3>
+                                    <div class="flex flex-wrap gap-2 mb-3">
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">
+                                            <i class="fas fa-circle text-xs mr-1"></i>投放中
+                                        </span>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">积分红包广告</span>
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">北京、上海、广州</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">投放时间：2023-11-05 至 2023-12-05</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 text-sm">
+                                    <i class="fas fa-pause mr-1"></i>暂停
+                                </button>
+                                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                                    <i class="fas fa-edit mr-1"></i>编辑
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-6 gap-6 mb-4 text-center">
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">预算</p>
+                                <p class="text-lg font-bold text-gray-800">¥50,000</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">已消耗</p>
+                                <p class="text-lg font-bold text-orange-600">¥32,500</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">曝光量</p>
+                                <p class="text-lg font-bold text-blue-600">680K</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">点击量</p>
+                                <p class="text-lg font-bold text-green-600">182K</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">点击率</p>
+                                <p class="text-lg font-bold text-purple-600">26.8%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">转化率</p>
+                                <p class="text-lg font-bold text-indigo-600">15.2%</p>
+                            </div>
+                        </div>
+
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                            <div class="bg-orange-500 h-3 rounded-full" style="width: 65%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500">预算消耗进度：65.0%</p>
+                    </div>
+
+                    <!-- 广告卡片 3 - 投放中 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-start space-x-4">
+                                <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=200" alt="广告" class="w-24 h-24 rounded-lg object-cover">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 mb-2">生鲜满减优惠</h3>
+                                    <div class="flex flex-wrap gap-2 mb-3">
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">
+                                            <i class="fas fa-circle text-xs mr-1"></i>投放中
+                                        </span>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">商品推广广告</span>
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">订阅门店定向</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">投放时间：2023-11-10 至 2023-12-10</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 text-sm">
+                                    <i class="fas fa-pause mr-1"></i>暂停
+                                </button>
+                                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                                    <i class="fas fa-edit mr-1"></i>编辑
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-6 gap-6 mb-4 text-center">
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">预算</p>
+                                <p class="text-lg font-bold text-gray-800">¥80,000</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">已消耗</p>
+                                <p class="text-lg font-bold text-orange-600">¥28,900</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">曝光量</p>
+                                <p class="text-lg font-bold text-blue-600">450K</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">点击量</p>
+                                <p class="text-lg font-bold text-green-600">128K</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">点击率</p>
+                                <p class="text-lg font-bold text-purple-600">28.4%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">转化率</p>
+                                <p class="text-lg font-bold text-indigo-600">19.8%</p>
+                            </div>
+                        </div>
+
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                            <div class="bg-orange-500 h-3 rounded-full" style="width: 36%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500">预算消耗进度：36.1%</p>
+                    </div>
+
+                    <!-- 广告卡片 4 - 待审核 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-yellow-500">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-start space-x-4">
+                                <img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=200" alt="广告" class="w-24 h-24 rounded-lg object-cover">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 mb-2">品牌推广计划</h3>
+                                    <div class="flex flex-wrap gap-2 mb-3">
+                                        <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm">
+                                            <i class="fas fa-clock text-xs mr-1"></i>待审核
+                                        </span>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">现金红包广告</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">提交时间：2023-11-14 10:30</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                                    <i class="fas fa-edit mr-1"></i>编辑
+                                </button>
+                                <button class="px-4 py-2 border border-red-300 text-red-600 rounded-lg hover:bg-red-50 text-sm">
+                                    <i class="fas fa-times mr-1"></i>取消
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-6 text-center">
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">预算</p>
+                                <p class="text-lg font-bold text-gray-800">¥80,000</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">预计曝光</p>
+                                <p class="text-lg font-bold text-blue-600">1.5M</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">审核状态</p>
+                                <p class="text-lg font-bold text-yellow-600">审核中</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 广告卡片 5 - 已结束 -->
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-gray-400 opacity-75">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-start space-x-4">
+                                <img src="https://images.unsplash.com/photo-1481671703460-040cb8a2d909?w=200" alt="广告" class="w-24 h-24 rounded-lg object-cover">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-800 mb-2">国庆特惠活动</h3>
+                                    <div class="flex flex-wrap gap-2 mb-3">
+                                        <span class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm">
+                                            <i class="fas fa-check text-xs mr-1"></i>已结束
+                                        </span>
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">现金红包广告</span>
+                                    </div>
+                                    <p class="text-gray-600 text-sm">投放时间：2023-09-28 至 2023-10-07</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm">
+                                    <i class="fas fa-chart-line mr-1"></i>查看报告
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-6 gap-6 text-center">
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">预算</p>
+                                <p class="text-lg font-bold text-gray-800">¥150,000</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">已消耗</p>
+                                <p class="text-lg font-bold text-gray-600">¥150,000</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">曝光量</p>
+                                <p class="text-lg font-bold text-gray-600">2.3M</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">点击量</p>
+                                <p class="text-lg font-bold text-gray-600">685K</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">点击率</p>
+                                <p class="text-lg font-bold text-gray-600">29.8%</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500 mb-1">转化率</p>
+                                <p class="text-lg font-bold text-gray-600">22.5%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+
+
